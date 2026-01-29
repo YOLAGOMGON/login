@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Sistema de Gestión de Pedidos</title>
+    <title>Login - RestorApp</title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
@@ -11,81 +11,82 @@
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <div class="container-fluid vh-100 d-flex align-items-center justify-content-center bg-light">
+    <div class="container-fluid vh-100 d-flex align-items-center justify-content-center">
         <div class="row w-100">
             <div class="col-12 col-md-6 col-lg-4 mx-auto">
-                <div class="card shadow-lg border-0">
-                    <div class="card-body p-5">
-                        <div class="text-center mb-4">
-                            <i class="bi bi-shop fs-1 text-primary mb-3"></i>
-                            <h2 class="card-title mb-2">Iniciar Sesión</h2>
-                            <p class="text-muted">Sistema de Gestión de Pedidos</p>
+                <div class="login-container">
+                    <div class="text-center mb-4">
+                        <div class="logo-container">
+                            <i class="bi bi-utensils logo-icon"></i>
+                        </div>
+                        <h1 class="app-title">RestorApp</h1>
+                        <p class="app-subtitle">Login to your account</p>
+                    </div>
+
+                    <form id="loginForm">
+                        <div class="form-field mb-3">
+                            <label for="fullName" class="form-label">Full Name</label>
+                            <div class="input-wrapper">
+                                <i class="bi bi-person input-icon"></i>
+                                <input 
+                                    type="text" 
+                                    class="form-control" 
+                                    id="fullName" 
+                                    placeholder="e.g. John Doe"
+                                    autocomplete="name"
+                                >
+                            </div>
                         </div>
 
-                        <form id="loginForm">
-                            <div class="mb-3">
-                                <label for="email" class="form-label">
-                                    <i class="bi bi-envelope me-2"></i>Correo Electrónico
-                                </label>
+                        <div class="form-field mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <div class="input-wrapper">
+                                <i class="bi bi-envelope input-icon"></i>
                                 <input 
                                     type="email" 
-                                    class="form-control form-control-lg" 
+                                    class="form-control" 
                                     id="email" 
-                                    placeholder="usuario@ejemplo.com"
+                                    placeholder="name@example.com"
                                     required
                                     autocomplete="email"
                                 >
-                                <div class="invalid-feedback">
-                                    Por favor ingresa un correo electrónico válido.
-                                </div>
                             </div>
-
-                            <div class="mb-4">
-                                <label for="password" class="form-label">
-                                    <i class="bi bi-lock me-2"></i>Contraseña
-                                </label>
-                                <div class="input-group">
-                                    <input 
-                                        type="password" 
-                                        class="form-control form-control-lg" 
-                                        id="password" 
-                                        placeholder="Ingresa tu contraseña"
-                                        required
-                                        autocomplete="current-password"
-                                    >
-                                    <button 
-                                        class="btn btn-outline-secondary" 
-                                        type="button" 
-                                        id="togglePassword"
-                                        aria-label="Mostrar/Ocultar contraseña"
-                                    >
-                                        <i class="bi bi-eye" id="eyeIcon"></i>
-                                    </button>
-                                </div>
-                                <div class="invalid-feedback">
-                                    Por favor ingresa tu contraseña.
-                                </div>
+                            <div class="invalid-feedback">
+                                Por favor ingresa un correo electrónico válido.
                             </div>
+                        </div>
 
-                            <div id="errorMessage" class="alert alert-danger d-none" role="alert">
-                                <i class="bi bi-exclamation-triangle me-2"></i>
-                                <span id="errorText"></span>
+                        <div class="form-field mb-4">
+                            <label for="role" class="form-label">Select Role</label>
+                            <div class="input-wrapper">
+                                <i class="bi bi-person-badge input-icon"></i>
+                                <select 
+                                    class="form-control" 
+                                    id="role"
+                                    required
+                                >
+                                    <option value="user" selected>User</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                                <i class="bi bi-chevron-down select-arrow"></i>
                             </div>
+                        </div>
 
-                            <button type="submit" class="btn btn-primary btn-lg w-100 mb-3" id="submitBtn">
-                                <i class="bi bi-box-arrow-in-right me-2"></i>
-                                <span id="submitText">Iniciar Sesión</span>
-                                <span class="spinner-border spinner-border-sm d-none" id="loadingSpinner" role="status" aria-hidden="true"></span>
-                            </button>
+                        <div id="errorMessage" class="alert alert-danger d-none" role="alert">
+                            <i class="bi bi-exclamation-triangle me-2"></i>
+                            <span id="errorText"></span>
+                        </div>
 
-                            <div class="text-center">
-                                <small class="text-muted">
-                                    ¿No tienes cuenta? 
-                                    <a href="#" class="text-decoration-none" id="registerLink">Regístrate aquí</a>
-                                </small>
-                            </div>
-                        </form>
-                    </div>
+                        <button type="submit" class="btn-signin w-100 mb-3" id="submitBtn">
+                            <span id="submitText">Sign In</span>
+                            <span class="spinner-border spinner-border-sm d-none" id="loadingSpinner" role="status" aria-hidden="true"></span>
+                        </button>
+
+                        <div class="text-center signup-link">
+                            <span class="text-muted">Don't have an account? </span>
+                            <a href="#" class="signup-text" id="registerLink">Sign up</a>
+                        </div>
+                    </form>
                 </div>
 
                 <!-- Información de prueba -->
