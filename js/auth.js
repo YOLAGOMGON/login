@@ -171,16 +171,88 @@ async function login(email, password) {
 }
 
 /**
- * Cierra la sesión del usuario actual
+ * Registra un nuevo usuario y crea sesión
+ * @param {Object} userData - Datos del usuario
+ * @param {string} userData.name
+ * @param {string} userData.email
+ * @param {string} userData.password
+ * @param {string} userData.role
+ * @returns {Promise<Object>} - Objeto con success (boolean) y message (string) o user (Object)
  */
-function logout() {
+async function register(userData) {
+    const { name, email, password, role } = userData;
+    const normalizedRole = role || 'user';
+
+    try {
+        const existingResponse = await fetch(`${API_URL}/users?email=${encodeURIComponent(email)}`);
+
+        if (!existingResponse.ok) {
+            throw new Error('Error al conectar con el servidor');
+        }
+
+        const existingUsers = await existingResponse.json();
+
+        if (Array.isArray(existingUsers) && existingUsers.length > 0) {
+            return {
+                success: false,
+                message: 'Ya existe una cuenta con ese correo electrónico.'
+            };
+        }
+
+        const createResponse = await fetch(`${API_URL}/users`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                name,
+                email,
+                password,
+                role: normalizedRole
+            })
+        });
+
+        if (!createResponse.ok) {
+            throw new Error('No se pudo crear el usuario.');
+        }
+
+        const createdUser = await createResponse.json();
+        const { password: _, ...userWithoutPassword } = createdUser;
+
+        saveSession(userWithoutPassword);
+
+        return {
+            success: true,
+            user: userWithoutPassword,
+            message: 'Registro exitoso'
+        };
+    } catch (error) {
+        return {
+            success: false,
+            message: error.message || 'Error al registrar usuario. Intenta nuevamente.'
+        };
+    }
+}
+
+/**
+ * Cierra la sesión del usuario actual
+ * @param {string} [redirectPath] - Ruta opcional para redirigir después del logout
+ */
+function logout(redirectPath) {
     clearSession();
-    window.location.href = 'index.html';
+    if (redirectPath) {
+        window.location.href = redirectPath;
+        return;
+    }
+
+    const baseUrl = window.location.origin || '';
+    window.location.href = `${baseUrl}/index.html`;
 }
 
 // Exportar funciones para uso global
 window.auth = {
     login,
+    register,
     logout,
     getSession,
     isAuthenticated,

@@ -20,33 +20,33 @@
                             <i class="bi bi-utensils logo-icon"></i>
                         </div>
                         <h1 class="app-title">RestorApp</h1>
-                        <p class="app-subtitle">Login to your account</p>
+                        <p class="app-subtitle" id="formSubtitle">Inicia sesión en tu cuenta</p>
                     </div>
 
                     <form id="loginForm">
-                        <div class="form-field mb-3">
-                            <label for="fullName" class="form-label">Full Name</label>
+                        <div class="form-field mb-3" style="display: none;">
+                            <label for="fullName" class="form-label">Nombre completo</label>
                             <div class="input-wrapper">
                                 <i class="bi bi-person input-icon"></i>
                                 <input 
                                     type="text" 
                                     class="form-control" 
                                     id="fullName" 
-                                    placeholder="e.g. John Doe"
+                                    placeholder="Ej. Juan Pérez"
                                     autocomplete="name"
                                 >
                             </div>
                         </div>
 
                         <div class="form-field mb-3">
-                            <label for="email" class="form-label">Email Address</label>
+                            <label for="email" class="form-label">Correo electrónico</label>
                             <div class="input-wrapper">
                                 <i class="bi bi-envelope input-icon"></i>
                                 <input 
                                     type="email" 
                                     class="form-control" 
                                     id="email" 
-                                    placeholder="name@example.com"
+                                    placeholder="nombre@ejemplo.com"
                                     required
                                     autocomplete="email"
                                 >
@@ -56,17 +56,43 @@
                             </div>
                         </div>
 
+                        <div class="form-field mb-3">
+                            <label for="password" class="form-label">Contraseña</label>
+                            <div class="input-wrapper">
+                                <i class="bi bi-lock input-icon"></i>
+                                <input 
+                                    type="password" 
+                                    class="form-control" 
+                                    id="password" 
+                                    placeholder="Ingresa tu contraseña"
+                                    required
+                                    autocomplete="current-password"
+                                >
+                                <button 
+                                    class="toggle-password-btn" 
+                                    type="button" 
+                                    id="togglePassword"
+                                    aria-label="Mostrar/Ocultar contraseña"
+                                >
+                                    <i class="bi bi-eye" id="eyeIcon"></i>
+                                </button>
+                            </div>
+                            <div class="invalid-feedback">
+                                Por favor ingresa tu contraseña.
+                            </div>
+                        </div>
+
                         <div class="form-field mb-4">
-                            <label for="role" class="form-label">Select Role</label>
+                            <label for="role" class="form-label">Selecciona un rol</label>
                             <div class="input-wrapper">
                                 <i class="bi bi-person-badge input-icon"></i>
                                 <select 
                                     class="form-control" 
                                     id="role"
-                                    required
                                 >
-                                    <option value="user" selected>User</option>
-                                    <option value="admin">Admin</option>
+                                    <option value="">Selecciona un rol</option>
+                                    <option value="user">Usuario</option>
+                                    <option value="admin">Administrador</option>
                                 </select>
                                 <i class="bi bi-chevron-down select-arrow"></i>
                             </div>
@@ -78,13 +104,13 @@
                         </div>
 
                         <button type="submit" class="btn-signin w-100 mb-3" id="submitBtn">
-                            <span id="submitText">Sign In</span>
+                            <span id="submitText">Iniciar sesión</span>
                             <span class="spinner-border spinner-border-sm d-none" id="loadingSpinner" role="status" aria-hidden="true"></span>
                         </button>
 
                         <div class="text-center signup-link">
-                            <span class="text-muted">Don't have an account? </span>
-                            <a href="#" class="signup-text" id="registerLink">Sign up</a>
+                            <span class="text-muted" id="formPrompt">¿No tienes una cuenta? </span>
+                            <a href="#" class="signup-text" id="registerLink">Regístrate</a>
                         </div>
                     </form>
                 </div>

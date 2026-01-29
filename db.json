@@ -20,9 +20,15 @@
       "password": "cliente123",
       "role": "user",
       "name": "Cliente Test"
+    },
+    {
+      "name": "yolanda gomez",
+      "email": "yogomgon2014@gmail.com",
+      "password": "yolanda",
+      "role": "admin",
+      "id": 4
     }
   ],
   "products": [],
   "orders": []
 }
-
