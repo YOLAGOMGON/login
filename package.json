@@ -1,0 +1,19 @@
+{
+  "name": "sistema-gestion-pedidos",
+  "version": "1.0.0",
+  "description": "Sistema web de gestión de pedidos para restaurante",
+  "main": "index.js",
+  "scripts": {
+    "start": "json-server --watch db.json --port 3000",
+    "dev": "json-server --watch db.json --port 3000",
+    "serve": "node server.js",
+    "dev:all": "concurrently \"npm run serve\" \"npm run start\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "json-server": "^0.17.4"
+  }
+}
+
